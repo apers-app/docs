@@ -1,0 +1,100 @@
+---
+title: "Use Apers from Claude or ChatGPT"
+description: "Connect Apers to Claude, ChatGPT or a command-line assistant and work on your deals from there"
+icon: "plug"
+---
+
+Apers can work inside the AI assistant you already use. Add the Apers connector to Claude or ChatGPT, or install the `apers` command-line tool for an assistant like Claude Code, then ask for deal work in plain words, for example "in Apers, check the rent roll against the pro forma on the Elm Street deal".
+
+Your assistant does the thinking on your own Claude or ChatGPT plan. Apers supplies your deals, their files and the tools to read and edit them.
+
+## Connect Claude
+
+<Steps>
+  <Step title="Open the connector settings in Apers">
+    In Apers, open **Settings**, expand **Advanced** at the bottom, and choose the **Claude and ChatGPT** tab.
+  </Step>
+  <Step title="Add it to Claude">
+    Click **Add to Claude**. Claude opens with the connector's name and address filled in. Keep the suggested settings, choose **Add**, then **Connect**.
+  </Step>
+  <Step title="Approve the connection">
+    Claude sends you to Apers to approve the connection. Once you approve, Claude can reach your deals.
+  </Step>
+</Steps>
+
+<Info>
+  On a Claude Team or Enterprise plan, an owner adds the connector for the organization first. To add it by hand, use **Add custom connector** in Claude's connector settings with the address `https://mcp.apers.app/mcp`.
+</Info>
+
+## Connect ChatGPT
+
+<Steps>
+  <Step title="Add a custom MCP server">
+    On chatgpt.com, open **Plugins**, choose **Add**, then **Add custom MCP server**.
+  </Step>
+  <Step title="Enter the Apers address">
+    Paste `https://mcp.apers.app/mcp`, leave **Authentication** on **OAuth**, and create the plugin.
+  </Step>
+  <Step title="Approve the connection">
+    ChatGPT sends you to Apers to approve the connection.
+  </Step>
+</Steps>
+
+Not every ChatGPT plan offers custom MCP servers.
+
+## Use the command line
+
+For an assistant that runs shell commands, such as Claude Code or Codex, or to work from a terminal yourself. Mac and Linux only.
+
+<Steps>
+  <Step title="Install it">
+    ```bash
+    curl -fsSL https://ai.apers.app/cli/install.sh | sh
+    ```
+    It needs `python3`, which a Mac has once the Xcode command-line tools are installed. If it says the install folder is not on your PATH, add the line it prints and open a new terminal.
+  </Step>
+  <Step title="Sign in">
+    ```bash
+    apers login
+    ```
+    Opens Apers in your browser to approve the sign-in.
+  </Step>
+  <Step title="Teach your assistant">
+    ```bash
+    apers skill --install
+    ```
+    Installs the instructions for Claude Code. For another assistant, `apers skill` prints the same instructions to place where it reads them.
+  </Step>
+</Steps>
+
+Run `apers --help` for everything it can do, and `apers update` to get the latest version.
+
+## What your assistant can do
+
+- **Find your deals.** List your deals, create a new one, and read a deal with its data room: file names, types, processing status and summaries.
+- **Read the data room.** Read and search PDFs, spreadsheets, Word documents and presentations, and look up property data.
+- **Build and edit.** Create and edit underwriting models, documents and decks, write files, and rename, duplicate or delete them. Everything it makes is saved in the deal, ready to open in Apers.
+- **Use your standards.** Read your playbooks, workflows and pipeline stages, and apply them when you ask it to screen a deal or run a workflow.
+- **Pick up earlier work.** Read the conversations you've had with Apers' own agent on a deal, including runs started by pipeline automation.
+
+Changes take effect in Apers immediately. Apers refuses a change that can't be undone, such as deleting a file, unless your assistant confirms you agreed to it, and the assistant is told to ask you first. Claude and ChatGPT may also ask you to approve tool calls, depending on your settings there.
+
+<Note>
+  Files can't be passed between the chat and a deal yet. Upload files in Apers, and open what your assistant creates from the deal. The command-line tool can upload and download files (`apers upload`, `apers download`).
+</Note>
+
+## Credits and limits
+
+Neither the connector nor the command-line tool spends Apers credits, with one exception you control: moving a deal to a pipeline stage that has an auto-prompt starts that automation, which uses the deal owner's credits as it does in the app. From an assistant it starts at most once per stage per deal, and the assistant is told when it has.
+
+Each account can make 1,000 tool calls a day across the connector and the command line, and 200 file uploads a day with the command line. The counts reset at midnight UTC.
+
+## Disconnect
+
+Every connection and command-line sign-in is listed in **Settings** > **Advanced** in Apers. Signing one out there ends its access immediately. You can also remove the connector in Claude's or ChatGPT's settings, or run `apers logout` on the machine.
+
+## Your data
+
+The connector and the command-line tool reach only the deals and files your Apers account can already open, and only after you approve the connection. Apers receives each tool call your assistant makes, which can include text from your conversation that the assistant chose to send, and returns the result. It does not see the rest of your conversation. What Apers returns, such as a file's contents, goes to your assistant and is then handled by its provider, Anthropic or OpenAI, under their terms. See the [Apers Privacy Notice](https://apers.app/privacy) for how Apers handles your data.
+
+Questions or problems: email [info@apers.app](mailto:info@apers.app).
