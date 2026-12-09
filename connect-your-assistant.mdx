@@ -77,7 +77,9 @@ Run `apers --help` for everything it can do, and `apers update` to get the lates
 - **Use your standards.** Read your playbooks, workflows and pipeline stages, and apply them when you ask it to screen a deal or run a workflow.
 - **Pick up earlier work.** Read the conversations you've had with Apers' own agent on a deal, including runs started by pipeline automation.
 
-Changes take effect in Apers immediately. Apers refuses a change that can't be undone, such as deleting a file, unless your assistant confirms you agreed to it, and the assistant is told to ask you first. Claude and ChatGPT may also ask you to approve tool calls, depending on your settings there.
+Changes take effect in Apers immediately, for everyone with access to the deal. Apers refuses to delete a file, or to edit or replace a text file's contents, unless your assistant confirms you agreed to it, and the assistant is told to ask you first. Other changes have no such check, including overwriting a file by name and deleting sheets, slides, rows or document text. Spreadsheets, documents and decks keep version history; other files (text, CSV, PDF) do not. Claude and ChatGPT may also ask you to approve tool calls, depending on your settings there.
+
+Documents your assistant creates carry a "Powered by Apers AI / visit apers.app for more" footer. Ask it to change or remove the footer at any time.
 
 <Note>
   Files can't be passed between the chat and a deal yet. Upload files in Apers, and open what your assistant creates from the deal. The command-line tool can upload and download files (`apers upload`, `apers download`).
