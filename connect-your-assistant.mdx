@@ -83,14 +83,18 @@ Changes take effect in Apers immediately, for everyone with access to the deal. 
 Documents your assistant creates carry a "Powered by Apers AI / visit apers.app for more" footer. Ask it to change or remove the footer at any time.
 
 <Note>
-  Files can't be passed between the chat and a deal yet. Upload files in Apers, and open what your assistant creates from the deal. The command-line tool can upload and download files (`apers upload`, `apers download`).
+  **Claude** can move files between the chat and a deal: attach a file and ask Claude to add it to a deal, or ask for a file from the deal. PDFs can be up to 100 MB and other files up to 30 MB, one at a time. This is a beta in Claude: it needs Apers added from Claude's directory and an account that has file transfers, and on Team and Enterprise plans an owner turns them on.
+
+  **ChatGPT** can't pass files yet. Upload them in Apers, and open what it creates from the deal.
+
+  The command-line tool can upload and download files too (`apers upload`, `apers download`).
 </Note>
 
 ## Credits and limits
 
 Neither the connector nor the command-line tool spends Apers credits, with one exception you control: moving a deal to a pipeline stage that has an auto-prompt starts that automation, which uses the deal owner's credits as it does in the app. From an assistant it starts at most once per stage per deal, and the assistant is told when it has.
 
-Each account can make 1,000 tool calls a day across the connector and the command line, and 200 file uploads a day with the command line. The counts reset at midnight UTC.
+Each account can make 1,000 tool calls a day across the connector and the command line, and 200 file uploads a day across Claude and the command line. The counts reset at midnight UTC.
 
 ## Disconnect
 
