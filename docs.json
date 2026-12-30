@@ -124,11 +124,11 @@
         ]
       },
       {
-        "tab": "Marketplace",
+        "tab": "Depot",
         "pages": [
-          "marketplace/overview",
-          "marketplace/purchasing",
-          "marketplace/using-purchases"
+          "depot/overview",
+          "depot/getting-items",
+          "depot/using-items"
         ]
       },
       {
@@ -142,6 +142,11 @@
       }
     ]
   },
+  "redirects": [
+    { "source": "/marketplace/overview", "destination": "/depot/overview" },
+    { "source": "/marketplace/purchasing", "destination": "/depot/getting-items" },
+    { "source": "/marketplace/using-purchases", "destination": "/depot/using-items" }
+  ],
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg",
