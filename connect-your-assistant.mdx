@@ -29,18 +29,20 @@ Your assistant does the thinking on your own Claude or ChatGPT plan. Apers suppl
 ## Connect ChatGPT
 
 <Steps>
-  <Step title="Add a custom MCP server">
-    On chatgpt.com, open **Plugins**, choose **Add**, then **Add custom MCP server**.
+  <Step title="Open the connector settings in Apers">
+    In Apers, open **Settings**, expand **Advanced** at the bottom, and choose the **Claude and ChatGPT** tab.
   </Step>
-  <Step title="Enter the Apers address">
-    Paste `https://mcp.apers.app/mcp`, leave **Authentication** on **OAuth**, and create the plugin.
+  <Step title="Add it to ChatGPT">
+    Click **Add to ChatGPT**. ChatGPT opens Apers' page in its plugin directory. Add Apers, then connect it.
   </Step>
   <Step title="Approve the connection">
-    ChatGPT sends you to Apers to approve the connection.
+    ChatGPT sends you to Apers to approve the connection. Once you approve, ChatGPT can reach your deals.
   </Step>
 </Steps>
 
-Not every ChatGPT plan offers custom MCP servers.
+<Info>
+  On a ChatGPT Business or Enterprise plan, an admin may need to allow Apers for the workspace first. You can also open [Apers in ChatGPT's directory](https://chatgpt.com/plugins/plugin_asdk_app_6b1964e26a9481918612f724555187d3) directly.
+</Info>
 
 ## Use the command line
 
@@ -85,7 +87,7 @@ Documents your assistant creates carry a "Powered by Apers AI / visit apers.app 
 <Note>
   **Claude** can move files between the chat and a deal: attach a file and ask Claude to add it to a deal, or ask for a file from the deal. PDFs can be up to 100 MB and other files up to 30 MB, one at a time. This is a beta in Claude: it needs Apers added from Claude's directory and an account that has file transfers, and on Team and Enterprise plans an owner turns them on.
 
-  **ChatGPT** can't pass files yet. Upload them in Apers, and open what it creates from the deal.
+  **ChatGPT** can add a file you attach in the chat to a deal, with the same size limits. It can't send files back to the chat, so open what it creates from the deal in Apers.
 
   The command-line tool can upload and download files too (`apers upload`, `apers download`).
 </Note>
@@ -94,7 +96,7 @@ Documents your assistant creates carry a "Powered by Apers AI / visit apers.app 
 
 Neither the connector nor the command-line tool spends Apers credits, with one exception you control: moving a deal to a pipeline stage that has an auto-prompt starts that automation, which uses the deal owner's credits as it does in the app. From an assistant it starts at most once per stage per deal, and the assistant is told when it has.
 
-Each account can make 1,000 tool calls a day across the connector and the command line, and 200 file uploads a day across Claude and the command line. The counts reset at midnight UTC.
+Each account can make 1,000 tool calls a day across the connector and the command line, and 200 file uploads a day across Claude, ChatGPT and the command line. The counts reset at midnight UTC.
 
 ## Disconnect
 
